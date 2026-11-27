@@ -1,4 +1,5 @@
 <script lang="ts">
+	import LanguageSwitcher from './LanguageSwitcher.svelte';
 	import logoHeader from '$lib/assets/logo-header.png';
 
 	const navItems = [
@@ -38,6 +39,8 @@
 			{/each}
 		</ul>
 
+		<div class="hidden md:block"><LanguageSwitcher current="uk" /></div>
+
 		<a
 			href="#contacts"
 			class="hidden rounded-full bg-primary-dark px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary md:inline-block"
@@ -76,6 +79,7 @@
 	{#if isMenuOpen}
 		<div class="border-t border-gray-light/20 bg-white/95 backdrop-blur-sm md:hidden">
 			<ul class="flex flex-col px-4 py-4">
+				<li class="mb-3"><LanguageSwitcher current="uk" /></li>
 				{#each navItems as item (item.href)}
 					<li>
 						<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->

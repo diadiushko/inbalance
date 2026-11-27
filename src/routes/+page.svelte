@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { business } from '$lib/business';
+	import { languagePages } from '$lib/seo';
 	import socialImage from '$lib/assets/logo-on-light.png';
 	import Header from '$lib/components/Header.svelte';
 	import Hero from '$lib/components/Hero.svelte';
@@ -9,9 +10,9 @@
 	import Contacts from '$lib/components/Contacts.svelte';
 	import Footer from '$lib/components/Footer.svelte';
 
-	const title = 'Фізична терапія та масаж у Львові | IN Balance';
+	const title = 'Реабілітація та фізична терапія у Львові | IN Balance';
 	const description =
-		'IN Balance — фізична терапія та масаж у Львові для дорослих і дітей від 6 років. Консультація фізичного терапевта з пробним заняттям у подарунок.';
+		'IN Balance — реабілітація, фізична терапія та масаж у Львові для дорослих і дітей від 6 років. Індивідуальні заняття, консультація та пробне заняття у подарунок.';
 	const imageUrl = new URL(socialImage, business.website).href;
 	const structuredData = {
 		'@context': 'https://schema.org',
@@ -46,6 +47,10 @@
 	<meta name="description" content={description} />
 	<meta name="google-site-verification" content="lg4-Bwl5nE_WBML1hwYbWFjpN96jtXtQ8d8zAleVfKM" />
 	<link rel="canonical" href={business.website} />
+	{#each languagePages as page (page.code)}
+		<link rel="alternate" hreflang={page.code} href={page.url} />
+	{/each}
+	<link rel="alternate" hreflang="x-default" href={business.website} />
 	<meta property="og:type" content="website" />
 	<meta property="og:locale" content="uk_UA" />
 	<meta property="og:site_name" content="IN Balance" />

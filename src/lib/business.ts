@@ -3,6 +3,7 @@ export const business = {
 	phoneDisplay: '+380 96 938 76 88',
 	phoneHref: 'tel:+380969387688',
 	email: 'in.balance.lviv@gmail.com',
+	consultationPrice: '850',
 	address: 'м. Львів, вул. Коцюбинського, 27',
 	postalAddress: {
 		streetAddress: 'вул. Коцюбинського, 27',

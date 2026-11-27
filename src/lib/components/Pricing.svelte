@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { business } from '$lib/business';
 	import ServiceIcon, { type ServiceIconName } from './ServiceIcon.svelte';
 
 	type PriceItem = { name: string; duration?: string; price: string };
@@ -10,7 +11,7 @@
 				{
 					name: 'Обов’язкова консультація фізичного терапевта',
 					duration: 'Пробне заняття 60 хв у подарунок',
-					price: '850'
+					price: business.consultationPrice
 				}
 			]
 		},
