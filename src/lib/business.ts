@@ -13,6 +13,7 @@ export const business = {
 	openingHours: [
 		{
 			days: 'Пн–Сб',
+			daysEn: 'Mon–Sat',
 			hours: '8:00–20:00',
 			dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
 			opens: '08:00',

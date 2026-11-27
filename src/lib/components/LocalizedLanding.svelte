@@ -40,11 +40,11 @@
 			methodsTitle: 'What to expect',
 			methodsText:
 				'We start with a consultation and create an individual plan. Depending on your needs, sessions may include therapeutic exercise, PNF, post-isometric relaxation, manual joint therapy, kinesiology taping, TRX or the Evminov board.',
-			priceTitle: 'Consultation and pricing',
+			priceTitle: 'Services',
 			priceText: `An initial consultation costs UAH ${business.consultationPrice}. A 60-minute trial session is complimentary and can be used within two weeks of the consultation. Course and massage prices depend on the service.`,
 			contactTitle: 'Contact us',
 			address: '27 Kotsiubynskoho Street, Lviv',
-			hours: 'Mon–Sat, 8:00–20:00',
+			hours: business.openingHours.map(({ daysEn, hours }) => `${daysEn}, ${hours}`).join('; '),
 			formTitle: 'Send a booking request',
 			map: 'Open map',
 			imageAlt: 'IN Balance physical therapist in Lviv'
@@ -141,6 +141,10 @@
 
 	<section class="px-4 py-16 sm:px-8" id="contact">
 		<div class="mx-auto grid max-w-7xl gap-12 lg:grid-cols-2">
+			<div class="rounded-3xl bg-light p-6 sm:p-9">
+				<h2 class="mb-6 text-2xl font-semibold text-dark">{copy.formTitle}</h2>
+				<BookingForm {language} />
+			</div>
 			<div>
 				<h2 class="text-3xl font-semibold text-dark">{copy.contactTitle}</h2>
 				<address class="mt-6 space-y-3 text-lg text-gray not-italic">
@@ -168,10 +172,6 @@
 						<!-- eslint-enable svelte/no-navigation-without-resolve -->
 					</p>
 				</address>
-			</div>
-			<div class="rounded-3xl bg-light p-6 sm:p-9">
-				<h2 class="mb-6 text-2xl font-semibold text-dark">{copy.formTitle}</h2>
-				<BookingForm {language} />
 			</div>
 		</div>
 	</section>
