@@ -4,7 +4,7 @@
 	const navItems = [
 		{ label: 'Методики', href: '#methods' },
 		{ label: 'Команда', href: '#team' },
-		{ label: 'Прайс', href: '#pricing' },
+		{ label: 'Послуги', href: '#services' },
 		{ label: 'Контакти', href: '#contacts' }
 	];
 

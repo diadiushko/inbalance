@@ -59,16 +59,17 @@
 	];
 </script>
 
-<section id="pricing" class="price-section py-20 lg:py-28">
+<section id="services" class="price-section py-20 lg:py-28">
+	<span id="pricing" aria-hidden="true"></span>
 	<div class="mx-auto max-w-7xl px-4 lg:px-8">
 		<div class="mx-auto mb-14 max-w-3xl text-center">
 			<p class="mb-3 text-xs font-bold tracking-[0.22em] text-primary-dark uppercase">
-				Вартість послуг · IN Balance · Львів
+				Послуги · IN Balance · Львів
 			</p>
 			<h2
 				class="font-heading text-4xl leading-tight font-semibold tracking-[-0.04em] text-dark md:text-5xl lg:text-6xl"
 			>
-				Ціни на фізичну терапію та масаж
+				Послуги фізичної терапії та масажу
 			</h2>
 			<p class="mx-auto mt-5 max-w-2xl text-base leading-7 text-gray">
 				Консультація, індивідуальні курси відновлення, масаж і додаткові процедури — з прозорою

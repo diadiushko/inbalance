@@ -1,5 +1,18 @@
 <script lang="ts">
+	import { tick } from 'svelte';
 	import ServiceIcon, { type ServiceIconName } from './ServiceIcon.svelte';
+	let selectedMethod = $state<number | null>(null);
+	const selectMethod = async (index: number) => {
+		selectedMethod = selectedMethod === index ? null : index;
+		if (selectedMethod === null) return;
+		await tick();
+		document.getElementById('method-description')?.scrollIntoView({
+			behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+				? 'instant'
+				: 'smooth',
+			block: 'nearest'
+		});
+	};
 
 	const methods = [
 		{
@@ -19,14 +32,14 @@
 			description: 'Мануальна техніка, яку фізичні терапевти застосовують у роботі з м’язами.'
 		},
 		{
-			title: 'Мануальні техніки для суглобів',
+			title: 'Мануальна терапія суглобів',
 			icon: 'joints' as ServiceIconName,
 			description: 'Робота з суглобами верхніх і нижніх кінцівок відповідно до плану терапії.'
 		},
 		{
-			title: 'Терапія за методом Шрот',
+			title: 'Фізична терапія при порушеннях постави',
 			icon: 'spine' as ServiceIconName,
-			description: 'Спеціалізований підхід до фізичної терапії при сколіозі та порушеннях постави.'
+			description: 'Індивідуальні заняття для людей з порушеннями постави та сколіозом.'
 		},
 		{
 			title: 'Кінезіотейпування',
@@ -61,7 +74,7 @@
 		{
 			title: 'Класичний і лікувальний масаж',
 			icon: 'massage' as ServiceIconName,
-			description: 'Масажні процедури для дорослих і дітей від 6 років за прайсом центру.'
+			description: 'Масажні процедури для дорослих і дітей від 6 років.'
 		},
 		{
 			title: 'Вакуумні банки',
@@ -109,15 +122,31 @@
 		<div class="methods-more mt-5 rounded-[1.5rem] p-6 sm:p-8">
 			<div class="mb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
 				<h3 class="text-lg font-semibold text-dark">Інші інструменти й техніки</h3>
-				<p class="text-sm text-gray">Добір залежить від консультації та плану занять</p>
+				<p class="text-sm text-gray">Оберіть методику, щоб прочитати опис</p>
 			</div>
 			<div class="flex flex-wrap gap-2.5">
-				{#each methods.slice(4) as method (method.title)}
-					<span
+				{#each methods.slice(4) as method, i (method.title)}
+					<button
+						type="button"
 						class="method-chip rounded-full border border-primary/15 bg-white px-4 py-2.5 text-sm font-medium text-gray-dark"
-						title={method.description}>{method.title}</span
+						class:is-selected={selectedMethod === i + 4}
+						aria-expanded={selectedMethod === i + 4}
+						aria-controls="method-description"
+						onclick={() => selectMethod(i + 4)}>{method.title}</button
 					>
 				{/each}
+			</div>
+			<div
+				id="method-description"
+				class="mt-5 rounded-2xl border border-primary/15 bg-white p-5"
+				role="region"
+				aria-live="polite"
+				hidden={selectedMethod === null}
+			>
+				{#if selectedMethod !== null}
+					<h4 class="font-semibold text-dark">{methods[selectedMethod].title}</h4>
+					<p class="mt-2 text-sm leading-6 text-gray">{methods[selectedMethod].description}</p>
+				{/if}
 			</div>
 		</div>
 	</div>
@@ -150,6 +179,11 @@
 	.method-chip:hover {
 		color: #71388a;
 		border-color: #c39bd3;
+		background: #faf7fc;
+	}
+	.method-chip.is-selected {
+		color: #71388a;
+		border-color: #a569bd;
 		background: #faf7fc;
 	}
 </style>

@@ -57,6 +57,15 @@
 
 		<div class="grid gap-6 lg:grid-cols-[.9fr_1.1fr]">
 			<div>
+				<div class="contact-form-card rounded-[1.6rem] p-6 sm:p-8">
+					<p class="mb-3 text-xs font-bold tracking-[0.18em] text-primary-dark uppercase">
+						Перший крок
+					</p>
+					<h3 class="mb-6 text-xl font-semibold tracking-tight text-dark">Запис на консультацію</h3>
+					<BookingForm />
+				</div>
+			</div>
+			<div>
 				<div class="contact-panel h-full rounded-[1.6rem] p-6 sm:p-8">
 					<h3 class="mb-7 text-xl font-semibold tracking-tight text-dark">Завітайте до нас</h3>
 
@@ -116,16 +125,6 @@
 						<span class="text-lg font-semibold">Знайти IN Balance на карті</span>
 						<span class="mt-2 text-gray">{business.address}</span>
 					</a>
-				</div>
-			</div>
-
-			<div>
-				<div class="contact-form-card rounded-[1.6rem] p-6 sm:p-8">
-					<p class="mb-3 text-xs font-bold tracking-[0.18em] text-primary-dark uppercase">
-						Перший крок
-					</p>
-					<h3 class="mb-6 text-xl font-semibold tracking-tight text-dark">Запис на консультацію</h3>
-					<BookingForm />
 				</div>
 			</div>
 		</div>

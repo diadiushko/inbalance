@@ -11,18 +11,11 @@ export const business = {
 	},
 	openingHours: [
 		{
-			days: 'Пн–Пт',
-			hours: '9:00–20:00',
-			dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-			opens: '09:00',
+			days: 'Пн–Сб',
+			hours: '8:00–20:00',
+			dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+			opens: '08:00',
 			closes: '20:00'
-		},
-		{
-			days: 'Сб',
-			hours: '10:00–18:00',
-			dayOfWeek: ['Saturday'],
-			opens: '10:00',
-			closes: '18:00'
 		}
 	],
 	mapsUrl:

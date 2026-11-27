@@ -14,7 +14,7 @@
 			alt: 'Фізична терапевтка IN Balance',
 			cta: 'Обрати консультацію',
 			href: '#contacts',
-			note: 'Починаємо з розмови та оцінки вашого запиту'
+			note: 'На консультації фізичний терапевт оцінить ваш стан і допоможе визначити план занять'
 		},
 		{
 			label: 'Масаж у Львові',
@@ -22,19 +22,19 @@
 			text: 'Класичний, лікувальний і лімфодренажний масаж у спокійному темпі та уважних руках.',
 			image: sofiaPhoto,
 			alt: 'Фахівчиня з масажу IN Balance',
-			cta: 'Переглянути прайс',
-			href: '#pricing',
+			cta: 'Переглянути послуги',
+			href: '#services',
 			note: 'Різні види масажу для дорослих і дітей'
 		},
 		{
 			label: 'Перша зустріч',
 			title: 'Знайомство без поспіху',
-			text: 'Консультація фізичного терапевта обов’язкова. Пробне заняття на 1 годину вже входить у її вартість.',
+			text: 'Консультація фізичного терапевта допоможе визначити план занять. Пробне заняття на 1 годину — у подарунок.',
 			image: nastiaPhoto,
 			alt: 'Фізична терапевтка IN Balance',
 			cta: 'Записатися на консультацію',
 			href: '#contacts',
-			note: '850 грн · пробне заняття можна використати протягом 2 тижнів'
+			note: 'Консультація — 850 грн · пробне заняття можна використати протягом 2 тижнів'
 		}
 	];
 	let activeSlide = $state(0);
@@ -143,22 +143,6 @@
 					/>
 				{/key}
 				<div class="hero-image-shade absolute inset-0"></div>
-				<div
-					class="hero-caption absolute right-5 bottom-5 left-5 z-10 flex items-end justify-between rounded-2xl p-5 text-white sm:right-8 sm:bottom-8 sm:left-8 sm:p-6"
-				>
-					<div>
-						<p class="text-xs font-semibold tracking-[0.18em] text-white/70 uppercase">
-							IN BALANCE
-						</p>
-						<p class="mt-2 text-lg font-medium">Турбота, що починається з уваги</p>
-					</div>
-					<span class="caption-mark" aria-hidden="true">IN</span>
-				</div>
-				<div
-					class="hero-index absolute top-6 right-6 z-10 rounded-full px-4 py-2 text-xs font-semibold tracking-[0.18em] text-white"
-				>
-					LVIV · 49°50′
-				</div>
 			</div>
 		</div>
 		<div
@@ -166,7 +150,7 @@
 		>
 			<p>Фізична терапія · Масаж · Реабілітація</p>
 			<a href="#methods" class="font-semibold text-primary-dark hover:text-primary"
-				>Знайомтесь з підходом <span aria-hidden="true">↓</span></a
+				>Переглянути методики <span aria-hidden="true">↓</span></a
 			>
 		</div>
 	</div>
@@ -205,22 +189,6 @@
 		background:
 			linear-gradient(0deg, rgb(28 16 34 / 58%), transparent 52%),
 			linear-gradient(90deg, rgb(72 36 82 / 18%), transparent 48%);
-	}
-	.hero-caption {
-		background: rgb(39 27 45 / 38%);
-		backdrop-filter: blur(16px);
-		border: 1px solid rgb(255 255 255 / 22%);
-	}
-	.hero-index {
-		background: rgb(39 27 45 / 32%);
-		backdrop-filter: blur(12px);
-		border: 1px solid rgb(255 255 255 / 22%);
-	}
-	.caption-mark {
-		font-family: Georgia, serif;
-		font-size: 2.2rem;
-		line-height: 1;
-		color: #e1c4eb;
 	}
 	.eyebrow {
 		font-size: 0.7rem;

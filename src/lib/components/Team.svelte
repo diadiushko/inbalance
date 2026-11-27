@@ -39,7 +39,7 @@
 				'Інструментальна мобілізація м’яких тканин (IASTM)',
 				'Постізометрична релаксація (ПІР)',
 				'Робота з профілактором Євмінова',
-				'Мануальні техніки',
+				'Мануальна терапія',
 				'Функціональні петлі TRX'
 			]
 		},
@@ -70,11 +70,6 @@
 				'Мануальна мобілізація та PNF-техніки',
 				'Інструментальна мобілізація м’яких тканин (IASTM)',
 				'Фізична терапія при порушеннях постави та стопи'
-			],
-			work: [
-				'2018–2022 — фізична терапевтка у реабілітаційному центрі «Симетрія».',
-				'2022 — фізична терапевтка в реабілітаційному центрі у Сарбінові, Польща.',
-				'2023 — січень 2026 — масажистка у реабілітаційному центрі «Твоє здоров’я».'
 			]
 		},
 		{
@@ -103,7 +98,7 @@
 				'Мануальна терапія суглобів',
 				'Масаж і тейпування',
 				'Інструментальна мобілізація м’яких тканин (IASTM)',
-				'Терапія за методом Шрот'
+				'Фізична терапія при порушеннях постави'
 			]
 		},
 		{
@@ -136,7 +131,7 @@
 				'Функціональні петлі TRX',
 				'Робота з профілактором Євмінова',
 				'Вакуумні банки',
-				'Терапія за методом Шрот'
+				'Фізична терапія при порушеннях постави'
 			]
 		}
 	];
@@ -243,12 +238,11 @@
 				<h2
 					class="font-heading text-4xl leading-tight font-semibold tracking-[-0.04em] text-dark md:text-5xl lg:text-6xl"
 				>
-					Наша <span class="text-primary">команда</span>
+					Познайомтеся з <span class="text-primary">командою</span>
 				</h2>
 			</div>
 			<p class="max-w-lg text-base leading-7 text-gray">
-				Познайомтеся з командою IN Balance у Львові: фахівчинями з фізичної терапії та масажу й
-				нашою адміністраторкою.
+				Наші фізичні терапевтки та адміністраторка допоможуть обрати послугу й узгодити зручний час.
 			</p>
 		</div>
 
@@ -302,7 +296,7 @@
 						>
 							<div class="mb-6 flex items-center justify-between gap-3">
 								<p class="text-xs font-bold tracking-[0.2em] text-primary-dark uppercase">
-									Знайомтесь
+									Знайомтеся
 								</p>
 								<p class="text-xs font-semibold tracking-widest text-gray-light">
 									0{activeMember + 1} <span class="text-primary/60">/ 0{team.length}</span>
@@ -350,16 +344,6 @@
 											class="mt-3 list-inside list-disc space-y-2 text-sm leading-relaxed text-gray"
 										>
 											{#each member.methods as item (item)}<li>{item}</li>{/each}
-										</ul>
-									</details>
-								{/if}
-								{#if 'work' in member}
-									<details class="rounded-xl bg-light p-4">
-										<summary class="cursor-pointer font-semibold text-dark">Досвід роботи</summary>
-										<ul
-											class="mt-3 list-inside list-disc space-y-2 text-sm leading-relaxed text-gray"
-										>
-											{#each member.work as item (item)}<li>{item}</li>{/each}
 										</ul>
 									</details>
 								{/if}
