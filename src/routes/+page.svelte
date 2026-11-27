@@ -72,6 +72,24 @@
 
 <main>
 	<Hero />
+	<section class="bg-white px-4 py-16 sm:px-8 lg:py-20" aria-labelledby="rehabilitation-heading">
+		<div class="mx-auto max-w-4xl">
+			<p class="mb-3 text-xs font-bold tracking-[0.22em] text-primary-dark uppercase">
+				Фізична терапія · Львів
+			</p>
+			<h2 id="rehabilitation-heading" class="text-3xl font-semibold text-dark sm:text-4xl">
+				Шукаєте реабілітолога у Львові?
+			</h2>
+			<p class="mt-5 text-base leading-8 text-gray sm:text-lg">
+				У IN Balance консультацію проводить фізичний терапевт. Фахівець оцінює ваш стан, обговорює
+				цілі та підбирає індивідуальний план реабілітації. Ми проводимо заняття для дорослих і дітей
+				від 6 років: працюємо з болем у спині, поставою та відновленням після травм і операцій.
+			</p>
+			<a class="mt-6 inline-block font-semibold text-primary-dark underline" href="#contacts">
+				Записатися на консультацію
+			</a>
+		</div>
+	</section>
 	<Methods />
 	<Team />
 	<Pricing />
