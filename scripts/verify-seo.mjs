@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 
 const pages = [
 	{
@@ -9,14 +9,6 @@ const pages = [
 		heading: 'Реабілітація та фізична терапія у Львові',
 		service: 'Масаж',
 		booking: 'Записатись'
-	},
-	{
-		language: 'ru',
-		path: 'build/ru/index.html',
-		url: 'https://inbalance.rehab/ru/',
-		heading: 'Реабилитация и физическая терапия во Львове',
-		service: 'Массаж',
-		booking: 'Записаться'
 	},
 	{
 		language: 'en',
@@ -55,6 +47,8 @@ if (mode === 'content' || mode === 'all') {
 }
 
 if (mode === 'links' || mode === 'all') {
+	assert.ok(!existsSync('build/ru/index.html'), 'Russian page must not be published');
+	assert.ok(!sitemap.includes('/ru/'), 'Russian URL must not be in sitemap');
 	for (const page of htmlPages) {
 		assert.ok(
 			page.html.includes(`rel="canonical" href="${page.url}"`),

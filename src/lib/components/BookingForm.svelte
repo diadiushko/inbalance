@@ -19,21 +19,6 @@
 			loading: 'Відправляємо...',
 			submit: 'Записатись'
 		},
-		ru: {
-			services: ['Консультация', 'Массаж', 'Реабилитация', 'Другое'],
-			required: 'Пожалуйста, заполните обязательные поля',
-			failed: 'Не удалось отправить заявку. Попробуйте позже.',
-			thanks: 'Спасибо за заявку!',
-			reply: 'Мы свяжемся с вами в ближайшее время.',
-			name: 'Ваше имя',
-			namePlaceholder: 'Введите ваше имя',
-			phone: 'Номер телефона',
-			service: 'Услуга',
-			message: 'Комментарий (необязательно)',
-			messagePlaceholder: 'Удобное время или другие пожелания',
-			loading: 'Отправляем...',
-			submit: 'Записаться'
-		},
 		en: {
 			services: ['Consultation', 'Massage', 'Rehabilitation', 'Other'],
 			required: 'Please complete the required fields',

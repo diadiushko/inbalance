@@ -4,7 +4,7 @@
 	let { current }: { current: SiteLanguage } = $props();
 </script>
 
-<nav aria-label="Мова / Язык / Language" class="flex items-center gap-1 text-xs font-semibold">
+<nav aria-label="Мова / Language" class="flex items-center gap-1 text-xs font-semibold">
 	<!-- eslint-disable svelte/no-navigation-without-resolve -->
 	{#each languagePages as page (page.code)}
 		<a
