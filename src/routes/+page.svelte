@@ -44,6 +44,7 @@
 <svelte:head>
 	<title>{title}</title>
 	<meta name="description" content={description} />
+	<meta name="google-site-verification" content="lg4-Bwl5nE_WBML1hwYbWFjpN96jtXtQ8d8zAleVfKM" />
 	<link rel="canonical" href={business.website} />
 	<meta property="og:type" content="website" />
 	<meta property="og:locale" content="uk_UA" />
