@@ -67,10 +67,10 @@
 	></div>
 	<div class="mx-auto max-w-7xl">
 		<div
-			class="hero-stage relative grid min-h-[1120px] overflow-hidden rounded-[2rem] lg:h-[720px] lg:min-h-0 lg:grid-cols-[1fr_0.92fr]"
+			class="hero-stage relative grid min-h-[1120px] overflow-hidden rounded-[2rem] lg:min-h-[860px] lg:grid-cols-[1fr_0.92fr] xl:min-h-[720px]"
 		>
 			<div
-				class="hero-copy relative z-10 flex h-[740px] flex-col justify-center px-7 py-12 sm:px-12 lg:h-full lg:px-16 lg:py-16"
+				class="hero-copy relative z-10 flex min-h-[830px] flex-col justify-center px-7 py-12 sm:min-h-[740px] lg:min-h-[860px] lg:px-16 lg:py-16 xl:min-h-[720px]"
 			>
 				<div class="mb-8 flex items-center gap-3">
 					<span class="h-px w-10 bg-primary"></span>
@@ -130,7 +130,7 @@
 					>
 				</div>
 			</div>
-			<div class="hero-image-wrap relative h-[380px] min-h-[380px] lg:h-full lg:min-h-0">
+			<div class="hero-image-wrap relative h-[380px] min-h-[380px] lg:h-auto lg:min-h-0">
 				<div class="hero-image-accent absolute inset-y-0 left-0 z-10 w-16 sm:w-24"></div>
 				{#key activeSlide}
 					<img
@@ -171,12 +171,11 @@
 		background: linear-gradient(145deg, #fff 10%, #fbf8fc 100%);
 	}
 	.slide-copy-slot {
-		position: relative;
+		display: grid;
 		min-height: 430px;
 	}
 	.slide-copy {
-		position: absolute;
-		inset: 0;
+		grid-area: 1 / 1;
 	}
 	.hero-image-wrap {
 		background: #d8c6df;
@@ -258,6 +257,14 @@
 	@media (max-width: 639px) {
 		.slide-copy-slot {
 			min-height: 490px;
+		}
+		.carousel-controls {
+			flex-wrap: wrap;
+		}
+		.carousel-controls > span {
+			position: static;
+			width: 100%;
+			text-align: center;
 		}
 	}
 </style>

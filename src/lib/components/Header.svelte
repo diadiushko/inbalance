@@ -28,7 +28,7 @@
 			<img src={logoHeader} alt="IN Balance" class="h-auto w-40 object-contain lg:w-44" />
 		</a>
 
-		<ul class="hidden items-center gap-8 md:flex">
+		<ul class="hidden items-center gap-8 lg:flex">
 			{#each navItems as item (item.href)}
 				<li>
 					<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
@@ -39,18 +39,18 @@
 			{/each}
 		</ul>
 
-		<div class="hidden md:block"><LanguageSwitcher current="uk" /></div>
+		<div class="hidden lg:block"><LanguageSwitcher current="uk" /></div>
 
 		<a
 			href="#contacts"
-			class="hidden rounded-full bg-primary-dark px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary md:inline-block"
+			class="hidden rounded-full bg-primary-dark px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary lg:inline-block"
 		>
 			Записатись
 		</a>
 
 		<button
 			type="button"
-			class="flex h-10 w-10 items-center justify-center rounded-lg text-gray-dark transition-colors duration-200 hover:bg-light md:hidden"
+			class="flex h-10 w-10 items-center justify-center rounded-lg text-gray-dark transition-colors duration-200 hover:bg-light lg:hidden"
 			onclick={toggleMenu}
 			aria-label="Меню"
 		>
@@ -77,7 +77,7 @@
 	</nav>
 
 	{#if isMenuOpen}
-		<div class="border-t border-gray-light/20 bg-white/95 backdrop-blur-sm md:hidden">
+		<div class="border-t border-gray-light/20 bg-white/95 backdrop-blur-sm lg:hidden">
 			<ul class="flex flex-col px-4 py-4">
 				<li class="mb-3"><LanguageSwitcher current="uk" /></li>
 				{#each navItems as item (item.href)}

@@ -55,8 +55,8 @@
 			</p>
 		</div>
 
-		<div class="grid gap-6 lg:grid-cols-[.9fr_1.1fr]">
-			<div>
+		<div class="grid min-w-0 grid-cols-1 gap-6 lg:grid-cols-[.9fr_1.1fr]">
+			<div class="min-w-0">
 				<div class="contact-form-card rounded-[1.6rem] p-6 sm:p-8">
 					<p class="mb-3 text-xs font-bold tracking-[0.18em] text-primary-dark uppercase">
 						Перший крок
@@ -65,7 +65,7 @@
 					<BookingForm />
 				</div>
 			</div>
-			<div>
+			<div class="min-w-0">
 				<div class="contact-panel h-full rounded-[1.6rem] p-6 sm:p-8">
 					<h3 class="mb-7 text-xl font-semibold tracking-tight text-dark">Завітайте до нас</h3>
 
@@ -84,18 +84,20 @@
 										/>
 									</svg>
 								</div>
-								<div>
+								<div class="min-w-0">
 									<p class="mb-1 text-sm font-medium text-gray">{info.title}</p>
 									{#if info.href}
 										<a
 											href={info.href}
-											class="text-base font-medium whitespace-pre-line text-dark transition-colors hover:text-primary"
+											class="contact-value text-base font-medium whitespace-pre-line text-dark transition-colors hover:text-primary"
 											rel="external"
 										>
 											{info.value}
 										</a>
 									{:else}
-										<p class="text-base font-medium whitespace-pre-line text-dark">{info.value}</p>
+										<p class="contact-value text-base font-medium whitespace-pre-line text-dark">
+											{info.value}
+										</p>
 									{/if}
 								</div>
 							</div>
@@ -146,5 +148,8 @@
 	}
 	.map-link:hover {
 		background: #e8d9ee;
+	}
+	.contact-value {
+		overflow-wrap: anywhere;
 	}
 </style>
