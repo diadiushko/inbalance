@@ -2,7 +2,7 @@
 	import { business } from '$lib/business';
 	import { languagePages, pageUrl } from '$lib/seo';
 	import logoHeader from '$lib/assets/logo-header.png';
-	import heroImage from '$lib/assets/team/anna.webp';
+	import heroImage from '$lib/assets/center/therapy-room.webp';
 	import socialImage from '$lib/assets/logo-on-light.png';
 	import LanguageSwitcher from './LanguageSwitcher.svelte';
 	import BookingForm from './BookingForm.svelte';
@@ -47,7 +47,7 @@
 			hours: business.openingHours.map(({ daysEn, hours }) => `${daysEn}, ${hours}`).join('; '),
 			formTitle: 'Send a booking request',
 			map: 'Open map',
-			imageAlt: 'IN Balance physical therapist in Lviv'
+			imageAlt: 'Physical therapy room at IN Balance in Lviv'
 		}
 	};
 	let copy = $derived(content[language]);

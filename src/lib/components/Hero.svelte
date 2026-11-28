@@ -1,17 +1,17 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { fade, fly } from 'svelte/transition';
-	import annaPhoto from '$lib/assets/team/anna.webp';
-	import sofiaPhoto from '$lib/assets/team/sofia.webp';
-	import nastiaPhoto from '$lib/assets/team/nastia.webp';
+	import therapyRoomPhoto from '$lib/assets/center/therapy-room.webp';
+	import treatmentRoomPhoto from '$lib/assets/center/treatment-room.webp';
+	import receptionSignPhoto from '$lib/assets/center/reception-sign.webp';
 
 	const slides = [
 		{
 			label: 'Реабілітація у Львові',
 			title: 'Реабілітація та фізична терапія у Львові',
 			text: 'Індивідуальні заняття з фізичним терапевтом — для дорослих і дітей від 6 років.',
-			image: annaPhoto,
-			alt: 'Фізична терапевтка IN Balance',
+			image: therapyRoomPhoto,
+			alt: 'Зал для фізичної терапії у центрі IN Balance',
 			cta: 'Обрати консультацію',
 			href: '#contacts',
 			note: 'На консультації фізичний терапевт оцінить ваш стан і допоможе визначити план занять'
@@ -20,8 +20,8 @@
 			label: 'Масаж у Львові',
 			title: 'Час подбати про себе',
 			text: 'Класичний, лікувальний і лімфодренажний масаж у спокійному темпі та уважних руках.',
-			image: sofiaPhoto,
-			alt: 'Фахівчиня з масажу IN Balance',
+			image: treatmentRoomPhoto,
+			alt: 'Масажний кабінет у центрі IN Balance',
 			cta: 'Переглянути послуги',
 			href: '#services',
 			note: 'Різні види масажу для дорослих і дітей'
@@ -30,8 +30,8 @@
 			label: 'Перша зустріч',
 			title: 'Знайомство без поспіху',
 			text: 'Консультація фізичного терапевта допоможе визначити план занять. Пробне заняття на 1 годину — у подарунок.',
-			image: nastiaPhoto,
-			alt: 'Фізична терапевтка IN Balance',
+			image: receptionSignPhoto,
+			alt: 'Вивіска IN Balance та квіти у центрі',
 			cta: 'Записатися на консультацію',
 			href: '#contacts',
 			note: 'Консультація — 850 грн · пробне заняття можна використати протягом 2 тижнів'
