@@ -1,6 +1,8 @@
 <script lang="ts">
 	import { tick } from 'svelte';
+	import type { SiteLanguage } from '$lib/seo';
 	import ServiceIcon, { type ServiceIconName } from './ServiceIcon.svelte';
+	let { language = 'uk' }: { language?: SiteLanguage } = $props();
 	let selectedMethod = $state<number | null>(null);
 	const selectMethod = async (index: number) => {
 		selectedMethod = selectedMethod === index ? null : index;
@@ -14,7 +16,7 @@
 		});
 	};
 
-	const methods = [
+	const methodsUk = [
 		{
 			title: 'Рухова терапія',
 			icon: 'movement' as ServiceIconName,
@@ -82,6 +84,97 @@
 			description: 'Додаткова процедура, яку можна обговорити з фахівцем під час консультації.'
 		}
 	];
+	const methodsEn = [
+		{
+			title: 'Movement therapy',
+			icon: 'movement' as ServiceIconName,
+			description: 'Exercises and movement tasks tailored to your physical therapy plan.'
+		},
+		{
+			title: 'PNF',
+			icon: 'coordination' as ServiceIconName,
+			description:
+				'Proprioceptive neuromuscular facilitation, an approach to movement and coordination training.'
+		},
+		{
+			title: 'Post-isometric relaxation',
+			icon: 'relaxation' as ServiceIconName,
+			description: 'A hands-on technique physical therapists use when working with muscles.'
+		},
+		{
+			title: 'Manual joint therapy',
+			icon: 'joints' as ServiceIconName,
+			description: 'Work with upper and lower limb joints according to your therapy plan.'
+		},
+		{
+			title: 'Physical therapy for posture',
+			icon: 'spine' as ServiceIconName,
+			description: 'Individual sessions for posture concerns and scoliosis.'
+		},
+		{
+			title: 'Kinesiology taping',
+			icon: 'tape' as ServiceIconName,
+			description: 'Application of elastic tape as part of an individual physical therapy plan.'
+		},
+		{
+			title: 'Instrument-assisted soft tissue mobilisation',
+			icon: 'tissue' as ServiceIconName,
+			description: 'IASTM, a technique using a specialised tool.'
+		},
+		{
+			title: 'Dry needling',
+			icon: 'needle' as ServiceIconName,
+			description:
+				'A physical therapy method performed by a practitioner with appropriate training.'
+		},
+		{
+			title: 'Procedos 3D',
+			icon: 'grid' as ServiceIconName,
+			description: 'Functional movement exercises using the Procedos platform.'
+		},
+		{
+			title: 'TRX suspension training',
+			icon: 'trx' as ServiceIconName,
+			description: 'Exercises with the TRX suspension system as part of your programme.'
+		},
+		{
+			title: 'Evminov board',
+			icon: 'board' as ServiceIconName,
+			description: 'Exercises using the Evminov board on a physical therapist’s recommendation.'
+		},
+		{
+			title: 'Classic and therapeutic massage',
+			icon: 'massage' as ServiceIconName,
+			description: 'Massage for adults and children aged 6 and over.'
+		},
+		{
+			title: 'Cupping',
+			icon: 'cups' as ServiceIconName,
+			description:
+				'An additional procedure you can discuss with a practitioner during your consultation.'
+		}
+	];
+	let methods = $derived(language === 'en' ? methodsEn : methodsUk);
+	const copy = {
+		uk: {
+			eyebrow: 'Рух у вашому темпі',
+			headingStart: 'Наші',
+			headingEnd: 'методики',
+			intro:
+				'У центрі фізичної терапії IN Balance у Львові команда використовує різні методики та інструменти. Фізичний терапевт підбирає їх після консультації, з урахуванням запиту та індивідуального плану занять.',
+			more: 'Інші інструменти й техніки',
+			choose: 'Оберіть методику, щоб прочитати опис'
+		},
+		en: {
+			eyebrow: 'Movement at your pace',
+			headingStart: 'Our',
+			headingEnd: 'methods',
+			intro:
+				'At the IN Balance physical therapy centre in Lviv, our team uses a range of methods and tools. Your physical therapist chooses them after a consultation based on your needs and individual session plan.',
+			more: 'Other tools and techniques',
+			choose: 'Choose a method to read its description'
+		}
+	};
 </script>
 
 <section id="methods" class="bg-light py-20 lg:py-28">
@@ -89,18 +182,17 @@
 		<div class="mb-14 grid gap-6 md:grid-cols-[.9fr_1.1fr] md:items-end">
 			<div>
 				<p class="mb-3 text-xs font-bold tracking-[0.22em] text-primary-dark uppercase">
-					Рух у вашому темпі
+					{copy[language].eyebrow}
 				</p>
 				<h2
 					class="font-heading text-4xl leading-tight font-semibold tracking-[-0.04em] text-dark md:text-5xl lg:text-6xl"
 				>
-					Наші <span class="text-primary">методики</span>
+					{copy[language].headingStart}
+					<span class="text-primary">{copy[language].headingEnd}</span>
 				</h2>
 			</div>
 			<p class="max-w-2xl text-base leading-7 text-gray">
-				У центрі фізичної терапії IN Balance у Львові команда використовує різні методики та
-				інструменти. Фізичний терапевт підбирає їх після консультації, з урахуванням запиту та
-				індивідуального плану занять.
+				{copy[language].intro}
 			</p>
 		</div>
 
@@ -121,8 +213,8 @@
 
 		<div class="methods-more mt-5 rounded-[1.5rem] p-6 sm:p-8">
 			<div class="mb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-				<h3 class="text-lg font-semibold text-dark">Інші інструменти й техніки</h3>
-				<p class="text-sm text-gray">Оберіть методику, щоб прочитати опис</p>
+				<h3 class="text-lg font-semibold text-dark">{copy[language].more}</h3>
+				<p class="text-sm text-gray">{copy[language].choose}</p>
 			</div>
 			<div class="flex flex-wrap gap-2.5">
 				{#each methods.slice(4) as method, i (method.title)}

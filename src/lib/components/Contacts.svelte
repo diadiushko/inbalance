@@ -1,18 +1,49 @@
 <script lang="ts">
 	import { business } from '$lib/business';
+	import type { SiteLanguage } from '$lib/seo';
 	import BookingForm from './BookingForm.svelte';
 
-	const contactInfo = [
+	let { language = 'uk' }: { language?: SiteLanguage } = $props();
+	const copy = {
+		uk: {
+			eyebrow: 'Ми поруч',
+			headingStart: 'Контакти',
+			headingEnd: 'та запис',
+			intro: "Залиште ім'я та номер телефону. Адміністратор зателефонує, щоб узгодити час.",
+			firstStep: 'Перший крок',
+			book: 'Запис на консультацію',
+			visit: 'Завітайте до нас',
+			phone: 'Телефон',
+			address: 'Адреса',
+			hours: 'Графік роботи',
+			map: 'Знайти IN Balance на карті'
+		},
+		en: {
+			eyebrow: 'We are nearby',
+			headingStart: 'Contact',
+			headingEnd: 'and booking',
+			intro:
+				'Leave your name and phone number. Our administrator will call to arrange a convenient time.',
+			firstStep: 'First step',
+			book: 'Book a consultation',
+			visit: 'Visit us',
+			phone: 'Phone',
+			address: 'Address',
+			hours: 'Opening hours',
+			map: 'Find IN Balance on the map'
+		}
+	};
+	let contactInfo = $derived([
 		{
 			icon: 'phone',
-			title: 'Телефон',
+			title: copy[language].phone,
 			value: business.phoneDisplay,
 			href: business.phoneHref
 		},
 		{
 			icon: 'location',
-			title: 'Адреса',
-			value: business.address,
+			title: copy[language].address,
+			value: language === 'en' ? business.addressEn : business.address,
 			href: business.mapsUrl
 		},
 		{
@@ -23,10 +54,12 @@
 		},
 		{
 			icon: 'hours',
-			title: 'Графік роботи',
-			value: business.openingHours.map(({ days, hours }) => `${days}: ${hours}`).join('\n')
+			title: copy[language].hours,
+			value: business.openingHours
+				.map(({ days, daysEn, hours }) => `${language === 'en' ? daysEn : days}: ${hours}`)
+				.join('\n')
 		}
-	];
+	]);
 
 	const getIcon = (icon: string) => {
 		const icons: Record<string, string> = {
@@ -44,14 +77,17 @@
 <section id="contacts" class="contacts-section py-20 lg:py-28">
 	<div class="mx-auto max-w-7xl px-4 lg:px-8">
 		<div class="mb-14">
-			<p class="mb-3 text-xs font-bold tracking-[0.22em] text-primary-dark uppercase">Ми поруч</p>
+			<p class="mb-3 text-xs font-bold tracking-[0.22em] text-primary-dark uppercase">
+				{copy[language].eyebrow}
+			</p>
 			<h2
 				class="font-heading text-4xl leading-tight font-semibold tracking-[-0.04em] text-dark md:text-5xl lg:text-6xl"
 			>
-				<span class="text-primary">Контакти</span> та запис
+				<span class="text-primary">{copy[language].headingStart}</span>
+				{copy[language].headingEnd}
 			</h2>
 			<p class="mt-4 max-w-2xl text-base leading-7 text-gray">
-				Залиште ім'я та номер телефону. Адміністратор зателефонує, щоб узгодити час.
+				{copy[language].intro}
 			</p>
 		</div>
 
@@ -59,15 +95,17 @@
 			<div class="min-w-0">
 				<div class="contact-form-card rounded-[1.6rem] p-6 sm:p-8">
 					<p class="mb-3 text-xs font-bold tracking-[0.18em] text-primary-dark uppercase">
-						Перший крок
+						{copy[language].firstStep}
 					</p>
-					<h3 class="mb-6 text-xl font-semibold tracking-tight text-dark">Запис на консультацію</h3>
-					<BookingForm />
+					<h3 class="mb-6 text-xl font-semibold tracking-tight text-dark">{copy[language].book}</h3>
+					<BookingForm {language} />
 				</div>
 			</div>
 			<div class="min-w-0">
 				<div class="contact-panel h-full rounded-[1.6rem] p-6 sm:p-8">
-					<h3 class="mb-7 text-xl font-semibold tracking-tight text-dark">Завітайте до нас</h3>
+					<h3 class="mb-7 text-xl font-semibold tracking-tight text-dark">
+						{copy[language].visit}
+					</h3>
 
 					<div class="mb-8 space-y-5">
 						{#each contactInfo as info (info.title)}
@@ -124,8 +162,10 @@
 								d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
 							/>
 						</svg>
-						<span class="text-lg font-semibold">Знайти IN Balance на карті</span>
-						<span class="mt-2 text-gray">{business.address}</span>
+						<span class="text-lg font-semibold">{copy[language].map}</span>
+						<span class="mt-2 text-gray"
+							>{language === 'en' ? business.addressEn : business.address}</span
+						>
 					</a>
 				</div>
 			</div>

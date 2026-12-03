@@ -4,8 +4,10 @@
 	import therapyRoomPhoto from '$lib/assets/center/therapy-room.webp';
 	import treatmentRoomPhoto from '$lib/assets/center/treatment-room.webp';
 	import receptionSignPhoto from '$lib/assets/center/reception-sign.webp';
+	import type { SiteLanguage } from '$lib/seo';
 
-	const slides = [
+	let { language = 'uk' }: { language?: SiteLanguage } = $props();
+	const slidesUk = [
 		{
 			label: 'Реабілітація у Львові',
 			title: 'Реабілітація та фізична терапія у Львові',
@@ -37,6 +39,59 @@
 			note: 'Консультація — 850 грн · пробне заняття можна використати протягом 2 тижнів'
 		}
 	];
+	const slidesEn = [
+		{
+			label: 'Rehabilitation in Lviv',
+			title: 'Rehabilitation and physical therapy in Lviv',
+			text: 'Individual sessions with a physical therapist for adults and children aged 6 and over.',
+			image: therapyRoomPhoto,
+			alt: 'Physical therapy room at IN Balance',
+			cta: 'Choose a consultation',
+			href: '#contacts',
+			note: 'At the consultation, a physical therapist will assess your condition and help plan your sessions'
+		},
+		{
+			label: 'Massage in Lviv',
+			title: 'Time to take care of yourself',
+			text: 'Classic, therapeutic and lymphatic drainage massage at a comfortable pace with attentive care.',
+			image: treatmentRoomPhoto,
+			alt: 'Massage room at IN Balance',
+			cta: 'View services',
+			href: '#services',
+			note: 'Different types of massage for adults and children'
+		},
+		{
+			label: 'Your first visit',
+			title: 'A welcoming first meeting',
+			text: 'A consultation with a physical therapist helps set your plan. A one-hour trial session is complimentary.',
+			image: receptionSignPhoto,
+			alt: 'IN Balance sign and flowers at the centre',
+			cta: 'Book a consultation',
+			href: '#contacts',
+			note: 'Consultation: UAH 850 · the trial session can be used within 2 weeks'
+		}
+	];
+	let slides = $derived(language === 'en' ? slidesEn : slidesUk);
+	const copy = {
+		uk: {
+			city: 'IN BALANCE · ЛЬВІВ',
+			previous: 'Попередній слайд',
+			next: 'Наступний слайд',
+			choose: 'Оберіть слайд',
+			slide: 'Слайд',
+			footnote: 'Фізична терапія · Масаж · Реабілітація',
+			methods: 'Переглянути методики'
+		},
+		en: {
+			city: 'IN BALANCE · LVIV',
+			previous: 'Previous slide',
+			next: 'Next slide',
+			choose: 'Choose a slide',
+			slide: 'Slide',
+			footnote: 'Physical therapy · Massage · Rehabilitation',
+			methods: 'Explore our methods'
+		}
+	};
 	let activeSlide = $state(0);
 	let prefersReducedMotion = $state(false);
 	const previous = () => (activeSlide = (activeSlide + slides.length - 1) % slides.length);
@@ -74,7 +129,7 @@
 			>
 				<div class="mb-8 flex items-center gap-3">
 					<span class="h-px w-10 bg-primary"></span>
-					<p class="eyebrow">IN BALANCE · ЛЬВІВ</p>
+					<p class="eyebrow">{copy[language].city}</p>
 				</div>
 				<div class="slide-copy-slot" aria-live="polite">
 					{#key activeSlide}
@@ -107,23 +162,26 @@
 				<div class="carousel-controls relative mt-12 flex items-center justify-center">
 					<button
 						type="button"
-						aria-label="Попередній слайд"
+						aria-label={copy[language].previous}
 						onclick={previous}
 						class="carousel-arrow">←</button
 					>
-					<div class="flex gap-2" aria-label="Оберіть слайд">
+					<div class="flex gap-2" aria-label={copy[language].choose}>
 						{#each slides as slide, i (slide.label)}
 							<button
 								type="button"
-								aria-label={`Слайд ${i + 1}: ${slide.label}`}
+								aria-label={`${copy[language].slide} ${i + 1}: ${slide.label}`}
 								aria-current={activeSlide === i ? 'true' : undefined}
 								onclick={() => (activeSlide = i)}
 								class="carousel-dot {activeSlide === i ? 'is-active' : ''}"
 							></button>
 						{/each}
 					</div>
-					<button type="button" aria-label="Наступний слайд" onclick={next} class="carousel-arrow"
-						>→</button
+					<button
+						type="button"
+						aria-label={copy[language].next}
+						onclick={next}
+						class="carousel-arrow">→</button
 					>
 					<span class="absolute right-0 text-xs font-semibold tracking-widest text-gray-light"
 						>0{activeSlide + 1} <span class="text-primary/60">/ 0{slides.length}</span></span
@@ -148,9 +206,9 @@
 		<div
 			class="hero-footnote mt-6 flex flex-col gap-2 px-2 text-xs tracking-wide text-gray-light sm:flex-row sm:items-center sm:justify-between"
 		>
-			<p>Фізична терапія · Масаж · Реабілітація</p>
+			<p>{copy[language].footnote}</p>
 			<a href="#methods" class="font-semibold text-primary-dark hover:text-primary"
-				>Переглянути методики <span aria-hidden="true">↓</span></a
+				>{copy[language].methods} <span aria-hidden="true">↓</span></a
 			>
 		</div>
 	</div>

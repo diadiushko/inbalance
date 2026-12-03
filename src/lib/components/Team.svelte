@@ -6,8 +6,11 @@
 	import nastiaPhoto from '$lib/assets/team/nastia.webp';
 	import innaPhoto from '$lib/assets/team/inna.webp';
 	import adminAnnaPhoto from '$lib/assets/team/admin-anna.webp';
+	import type { SiteLanguage } from '$lib/seo';
+	import { teamEn } from '$lib/team-en';
 
-	const team = [
+	let { language = 'uk' }: { language?: SiteLanguage } = $props();
+	const teamUk = [
 		{
 			name: 'Анна',
 			role: 'Адміністраторка',
@@ -135,6 +138,51 @@
 			]
 		}
 	];
+	let team = $derived(
+		language === 'en'
+			? teamEn.map((person, index) => ({ ...person, image: teamUk[index].image }))
+			: teamUk
+	);
+	const copy = {
+		uk: {
+			eyebrow: 'Люди IN BALANCE',
+			headingStart: 'Познайомтеся з',
+			headingEnd: 'командою',
+			intro:
+				'Наші фізичні терапевтки та адміністраторка допоможуть обрати послугу й узгодити зручний час.',
+			carousel: 'Команда IN Balance',
+			portrait: 'Команда IN Balance',
+			location: 'Львів · турбота в русі',
+			meet: 'Знайомтеся',
+			education: 'Освіта',
+			training: 'Курси та професійний розвиток',
+			methods: 'Методики та техніки',
+			choose: 'Обрати співробітницю',
+			profile: 'Профіль',
+			previous: 'Попередня співробітниця',
+			next: 'Наступна співробітниця',
+			photoAt: 'у центрі IN Balance'
+		},
+		en: {
+			eyebrow: 'THE PEOPLE OF IN BALANCE',
+			headingStart: 'Meet our',
+			headingEnd: 'team',
+			intro:
+				'Our physical therapists and administrator will help you choose a service and arrange a convenient time.',
+			carousel: 'IN Balance team',
+			portrait: 'IN Balance team',
+			location: 'Lviv · caring through movement',
+			meet: 'Meet',
+			education: 'Education',
+			training: 'Courses and professional development',
+			methods: 'Methods and techniques',
+			choose: 'Choose a team member',
+			profile: 'Profile',
+			previous: 'Previous team member',
+			next: 'Next team member',
+			photoAt: 'at IN Balance'
+		}
+	};
 	let activeMember = $state(0);
 	let member = $derived(team[activeMember]);
 	let prefersReducedMotion = $state(false);
@@ -233,16 +281,17 @@
 		<div class="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
 			<div>
 				<p class="mb-3 text-xs font-bold tracking-[0.22em] text-primary-dark uppercase">
-					Люди IN BALANCE
+					{copy[language].eyebrow}
 				</p>
 				<h2
 					class="font-heading text-4xl leading-tight font-semibold tracking-[-0.04em] text-dark md:text-5xl lg:text-6xl"
 				>
-					Познайомтеся з <span class="text-primary">командою</span>
+					{copy[language].headingStart}
+					<span class="text-primary">{copy[language].headingEnd}</span>
 				</h2>
 			</div>
 			<p class="max-w-lg text-base leading-7 text-gray">
-				Наші фізичні терапевтки та адміністраторка допоможуть обрати послугу й узгодити зручний час.
+				{copy[language].intro}
 			</p>
 		</div>
 
@@ -250,7 +299,7 @@
 			class="team-carousel"
 			role="region"
 			aria-roledescription="carousel"
-			aria-label="Команда IN Balance"
+			aria-label={copy[language].carousel}
 			onmouseenter={pointerEntered}
 			onmouseleave={pointerLeft}
 			onfocusin={focusEntered}
@@ -267,7 +316,7 @@
 					{#key activeMember}
 						<img
 							src={member.image}
-							alt={`${member.name} — ${member.role} у центрі IN Balance`}
+							alt={`${member.name} — ${member.role} ${copy[language].photoAt}`}
 							class="absolute inset-0 h-full w-full object-cover object-center"
 							in:fade={{ duration: prefersReducedMotion ? 0 : 850 }}
 							out:fade={{ duration: prefersReducedMotion ? 0 : 250 }}
@@ -280,9 +329,9 @@
 					>
 						<div>
 							<p class="text-[10px] font-semibold tracking-[0.2em] text-white/70 uppercase">
-								Команда IN Balance
+								{copy[language].portrait}
 							</p>
-							<p class="mt-1 text-sm font-medium">Львів · турбота в русі</p>
+							<p class="mt-1 text-sm font-medium">{copy[language].location}</p>
 						</div>
 						<span class="text-3xl font-light text-primary-light">0{activeMember + 1}</span>
 					</div>
@@ -296,7 +345,7 @@
 						>
 							<div class="mb-6 flex items-center justify-between gap-3">
 								<p class="text-xs font-bold tracking-[0.2em] text-primary-dark uppercase">
-									Знайомтеся
+									{copy[language].meet}
 								</p>
 								<p class="text-xs font-semibold tracking-widest text-gray-light">
 									0{activeMember + 1} <span class="text-primary/60">/ 0{team.length}</span>
@@ -315,7 +364,9 @@
 							<div class="mt-6 space-y-2">
 								{#if member.education.length > 0}
 									<details class="rounded-xl bg-light p-4">
-										<summary class="cursor-pointer font-semibold text-dark">Освіта</summary>
+										<summary class="cursor-pointer font-semibold text-dark"
+											>{copy[language].education}</summary
+										>
 										<ul
 											class="mt-3 list-inside list-disc space-y-2 text-sm leading-relaxed text-gray"
 										>
@@ -326,7 +377,7 @@
 								{#if member.training.length > 0}
 									<details class="rounded-xl bg-light p-4">
 										<summary class="cursor-pointer font-semibold text-dark"
-											>Курси та професійний розвиток</summary
+											>{copy[language].training}</summary
 										>
 										<ul
 											class="mt-3 list-inside list-disc space-y-2 text-sm leading-relaxed text-gray"
@@ -338,7 +389,7 @@
 								{#if member.methods.length > 0}
 									<details class="rounded-xl bg-light p-4">
 										<summary class="cursor-pointer font-semibold text-dark"
-											>Методики та техніки</summary
+											>{copy[language].methods}</summary
 										>
 										<ul
 											class="mt-3 list-inside list-disc space-y-2 text-sm leading-relaxed text-gray"
@@ -351,12 +402,12 @@
 
 							<div class="mt-auto pt-7">
 								<div class="flex items-center justify-between gap-4">
-									<div class="flex gap-2" aria-label="Обрати співробітницю">
+									<div class="flex gap-2" aria-label={copy[language].choose}>
 										{#each team as person, i (person.name)}
 											<button
 												type="button"
 												class="team-dot {activeMember === i ? 'is-active' : ''}"
-												aria-label={`Профіль: ${person.name}`}
+												aria-label={`${copy[language].profile}: ${person.name}`}
 												aria-current={activeMember === i ? 'true' : undefined}
 												onclick={() => setActiveMember(i)}
 											></button>
@@ -366,13 +417,13 @@
 										<button
 											type="button"
 											class="team-arrow"
-											aria-label="Попередня співробітниця"
+											aria-label={copy[language].previous}
 											onclick={previousMember}>←</button
 										>
 										<button
 											type="button"
 											class="team-arrow"
-											aria-label="Наступна співробітниця"
+											aria-label={copy[language].next}
 											onclick={nextMember}>→</button
 										>
 									</div>

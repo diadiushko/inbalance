@@ -1,63 +1,171 @@
 <script lang="ts">
 	import { business } from '$lib/business';
+	import type { SiteLanguage } from '$lib/seo';
 	import ServiceIcon, { type ServiceIconName } from './ServiceIcon.svelte';
 
-	type PriceItem = { name: string; duration?: string; price: string };
-	const services: { category: string; icon: ServiceIconName; items: PriceItem[] }[] = [
+	let { language = 'uk' }: { language?: SiteLanguage } = $props();
+	type PriceItem = {
+		name: string;
+		nameEn: string;
+		duration?: string;
+		durationEn?: string;
+		price: string;
+	};
+	const services: {
+		category: string;
+		categoryEn: string;
+		icon: ServiceIconName;
+		items: PriceItem[];
+	}[] = [
 		{
 			category: 'Консультація',
+			categoryEn: 'Consultation',
 			icon: 'consultation',
 			items: [
 				{
 					name: 'Обов’язкова консультація фізичного терапевта',
+					nameEn: 'Required consultation with a physical therapist',
 					duration: 'Пробне заняття 60 хв у подарунок',
+					durationEn: 'Complimentary 60-minute trial session',
 					price: business.consultationPrice
 				}
 			]
 		},
 		{
 			category: 'Курси фізичної терапії — дорослі',
+			categoryEn: 'Physical therapy packages — adults',
 			icon: 'adult',
 			items: [
-				{ name: '10 занять', price: '9 600' },
-				{ name: '5 занять', price: '5 000' },
-				{ name: '3 заняття', price: '3 300' }
+				{ name: '10 занять', nameEn: '10 sessions', price: '9 600' },
+				{ name: '5 занять', nameEn: '5 sessions', price: '5 000' },
+				{ name: '3 заняття', nameEn: '3 sessions', price: '3 300' }
 			]
 		},
 		{
 			category: 'Курси фізичної терапії — діти до 14 років',
+			categoryEn: 'Physical therapy packages — children under 14',
 			icon: 'child',
 			items: [
-				{ name: '10 занять', price: '9 350' },
-				{ name: '5 занять', price: '4 800' },
-				{ name: '3 заняття', price: '3 150' }
+				{ name: '10 занять', nameEn: '10 sessions', price: '9 350' },
+				{ name: '5 занять', nameEn: '5 sessions', price: '4 800' },
+				{ name: '3 заняття', nameEn: '3 sessions', price: '3 150' }
 			]
 		},
 		{
 			category: 'Інші заняття та процедури',
+			categoryEn: 'Other sessions and procedures',
 			icon: 'procedure',
 			items: [
-				{ name: 'Курс при сколіозі', duration: '30 занять', price: '23 000' },
-				{ name: 'Кінезіотейпування', duration: '1 ділянка', price: '450' },
-				{ name: 'Кінезіотейпування', duration: '2 ділянки', price: '800' },
-				{ name: 'Банки', duration: '10–15 хв', price: '250' },
-				{ name: 'Суха голка', price: '500' }
+				{
+					name: 'Курс при сколіозі',
+					nameEn: 'Scoliosis course',
+					duration: '30 занять',
+					durationEn: '30 sessions',
+					price: '23 000'
+				},
+				{
+					name: 'Кінезіотейпування',
+					nameEn: 'Kinesiology taping',
+					duration: '1 ділянка',
+					durationEn: '1 area',
+					price: '450'
+				},
+				{
+					name: 'Кінезіотейпування',
+					nameEn: 'Kinesiology taping',
+					duration: '2 ділянки',
+					durationEn: '2 areas',
+					price: '800'
+				},
+				{
+					name: 'Банки',
+					nameEn: 'Cupping',
+					duration: '10–15 хв',
+					durationEn: '10–15 min',
+					price: '250'
+				},
+				{ name: 'Суха голка', nameEn: 'Dry needling', price: '500' }
 			]
 		},
 		{
 			category: 'Масаж',
+			categoryEn: 'Massage',
 			icon: 'massage',
 			items: [
-				{ name: 'Масаж усього тіла', duration: '60 хв', price: '1 000' },
-				{ name: 'Лімфодренажний масаж', duration: '60 хв', price: '1 000' },
-				{ name: 'Антицелюлітний масаж', duration: '60 хв', price: '1 100' },
-				{ name: 'Спина, комірцева зона, голова', duration: '30 хв', price: '700' },
-				{ name: 'Спина, комірцева зона, голова', duration: '60 хв', price: '1 250' },
-				{ name: 'Ноги або руки', duration: '30 хв', price: '700' },
-				{ name: 'Дитячий масаж (6–12 років)', duration: '30 хв', price: '640' }
+				{
+					name: 'Масаж усього тіла',
+					nameEn: 'Full-body massage',
+					duration: '60 хв',
+					durationEn: '60 min',
+					price: '1 000'
+				},
+				{
+					name: 'Лімфодренажний масаж',
+					nameEn: 'Lymphatic drainage massage',
+					duration: '60 хв',
+					durationEn: '60 min',
+					price: '1 000'
+				},
+				{
+					name: 'Антицелюлітний масаж',
+					nameEn: 'Anti-cellulite massage',
+					duration: '60 хв',
+					durationEn: '60 min',
+					price: '1 100'
+				},
+				{
+					name: 'Спина, комірцева зона, голова',
+					nameEn: 'Back, neck and head',
+					duration: '30 хв',
+					durationEn: '30 min',
+					price: '700'
+				},
+				{
+					name: 'Спина, комірцева зона, голова',
+					nameEn: 'Back, neck and head',
+					duration: '60 хв',
+					durationEn: '60 min',
+					price: '1 250'
+				},
+				{
+					name: 'Ноги або руки',
+					nameEn: 'Legs or arms',
+					duration: '30 хв',
+					durationEn: '30 min',
+					price: '700'
+				},
+				{
+					name: 'Дитячий масаж (6–12 років)',
+					nameEn: 'Massage for children (ages 6–12)',
+					duration: '30 хв',
+					durationEn: '30 min',
+					price: '640'
+				}
 			]
 		}
 	];
+	const copy = {
+		uk: {
+			eyebrow: 'Послуги · IN Balance · Львів',
+			heading: 'Послуги фізичної терапії та масажу',
+			intro:
+				'Консультація, індивідуальні курси відновлення, масаж і додаткові процедури — з прозорою вартістю до початку занять.',
+			currency: 'грн',
+			discount: 'Курси масажу: 5 сеансів — знижка 4%, 10 сеансів — знижка 8%.',
+			note: 'Пробне заняття доступне всім клієнтам від 6 років. Ним можна скористатися протягом 2 тижнів після консультації.',
+			book: 'Записатись на консультацію'
+		},
+		en: {
+			eyebrow: 'Services · IN Balance · Lviv',
+			heading: 'Physical therapy and massage services',
+			intro:
+				'Consultations, individual rehabilitation packages, massage and additional procedures, with clear prices before you begin.',
+			currency: 'UAH',
+			discount: 'Massage packages: 5 sessions — 4% off; 10 sessions — 8% off.',
+			note: 'The trial session is available to all clients aged 6 and over. You can use it within 2 weeks after your consultation.',
+			book: 'Book a consultation'
+		}
+	};
 </script>
 
 <section id="services" class="price-section py-20 lg:py-28">
@@ -65,16 +173,15 @@
 	<div class="mx-auto max-w-7xl px-4 lg:px-8">
 		<div class="mx-auto mb-14 max-w-3xl text-center">
 			<p class="mb-3 text-xs font-bold tracking-[0.22em] text-primary-dark uppercase">
-				Послуги · IN Balance · Львів
+				{copy[language].eyebrow}
 			</p>
 			<h2
 				class="font-heading text-4xl leading-tight font-semibold tracking-[-0.04em] text-dark md:text-5xl lg:text-6xl"
 			>
-				Послуги фізичної терапії та масажу
+				{copy[language].heading}
 			</h2>
 			<p class="mx-auto mt-5 max-w-2xl text-base leading-7 text-gray">
-				Консультація, індивідуальні курси відновлення, масаж і додаткові процедури — з прозорою
-				вартістю до початку занять.
+				{copy[language].intro}
 			</p>
 		</div>
 
@@ -90,7 +197,9 @@
 								class="price-icon grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary-dark"
 								><ServiceIcon name={category.icon} size={22} /></span
 							>
-							<h3 class="text-lg leading-6 font-semibold text-dark">{category.category}</h3>
+							<h3 class="text-lg leading-6 font-semibold text-dark">
+								{language === 'en' ? category.categoryEn : category.category}
+							</h3>
 						</div>
 						<span class="price-index">0{i + 1}</span>
 					</div>
@@ -101,13 +210,15 @@
 								class="flex items-start justify-between gap-4 border-b border-primary/5 pb-4 last:border-0 last:pb-0"
 							>
 								<div class="flex-1">
-									<p class="font-medium text-dark">{item.name}</p>
+									<p class="font-medium text-dark">{language === 'en' ? item.nameEn : item.name}</p>
 									{#if item.duration}<p class="mt-1 text-xs leading-5 text-gray">
-											{item.duration}
+											{language === 'en' ? item.durationEn : item.duration}
 										</p>{/if}
 								</div>
 								<p class="price-amount shrink-0 text-right font-semibold text-primary-dark">
-									{item.price}<span class="ml-1 text-xs font-medium text-gray">грн</span>
+									{item.price}<span class="ml-1 text-xs font-medium text-gray"
+										>{copy[language].currency}</span
+									>
 								</p>
 							</li>
 						{/each}
@@ -116,21 +227,20 @@
 			{/each}
 		</div>
 		<p class="mt-6 text-center text-sm text-gray">
-			Курси масажу: 5 сеансів — знижка 4%, 10 сеансів — знижка 8%.
+			{copy[language].discount}
 		</p>
 
 		<div
 			class="price-note mt-10 flex flex-col gap-5 rounded-[1.5rem] p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8"
 		>
 			<p class="max-w-2xl text-sm leading-7 text-gray">
-				Пробне заняття доступне всім клієнтам від 6 років. Ним можна скористатися протягом 2 тижнів
-				після консультації.
+				{copy[language].note}
 			</p>
 			<a
 				href="#contacts"
 				class="inline-flex shrink-0 items-center gap-4 rounded-full bg-primary-dark px-6 py-3.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-primary"
 			>
-				Записатись на консультацію <span aria-hidden="true">↗</span>
+				{copy[language].book} <span aria-hidden="true">↗</span>
 			</a>
 		</div>
 	</div>

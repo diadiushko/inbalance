@@ -1,13 +1,22 @@
 <script lang="ts">
 	import LanguageSwitcher from './LanguageSwitcher.svelte';
 	import logoHeader from '$lib/assets/logo-header.png';
+	import type { SiteLanguage } from '$lib/seo';
 
-	const navItems = [
-		{ label: 'Методики', href: '#methods' },
-		{ label: 'Команда', href: '#team' },
-		{ label: 'Послуги', href: '#services' },
-		{ label: 'Контакти', href: '#contacts' }
-	];
+	let { language = 'uk' }: { language?: SiteLanguage } = $props();
+	const copy = {
+		uk: {
+			nav: ['Методики', 'Команда', 'Послуги', 'Контакти'],
+			book: 'Записатись',
+			menu: 'Меню'
+		},
+		en: {
+			nav: ['Methods', 'Team', 'Services', 'Contacts'],
+			book: 'Book a consultation',
+			menu: 'Menu'
+		}
+	};
+	const navTargets = ['#methods', '#team', '#services', '#contacts'];
 
 	let isMenuOpen = $state(false);
 
@@ -29,30 +38,30 @@
 		</a>
 
 		<ul class="hidden items-center gap-8 lg:flex">
-			{#each navItems as item (item.href)}
+			{#each navTargets as href, i (href)}
 				<li>
 					<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
-					<a href={item.href} class="desktop-link">
-						{item.label}
+					<a {href} class="desktop-link">
+						{copy[language].nav[i]}
 					</a>
 				</li>
 			{/each}
 		</ul>
 
-		<div class="hidden lg:block"><LanguageSwitcher current="uk" /></div>
+		<div class="hidden lg:block"><LanguageSwitcher current={language} /></div>
 
 		<a
 			href="#contacts"
 			class="hidden rounded-full bg-primary-dark px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary lg:inline-block"
 		>
-			Записатись
+			{copy[language].book}
 		</a>
 
 		<button
 			type="button"
 			class="flex h-10 w-10 items-center justify-center rounded-lg text-gray-dark transition-colors duration-200 hover:bg-light lg:hidden"
 			onclick={toggleMenu}
-			aria-label="Меню"
+			aria-label={copy[language].menu}
 		>
 			{#if isMenuOpen}
 				<svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -79,12 +88,12 @@
 	{#if isMenuOpen}
 		<div class="border-t border-gray-light/20 bg-white/95 backdrop-blur-sm lg:hidden">
 			<ul class="flex flex-col px-4 py-4">
-				<li class="mb-3"><LanguageSwitcher current="uk" /></li>
-				{#each navItems as item (item.href)}
+				<li class="mb-3"><LanguageSwitcher current={language} /></li>
+				{#each navTargets as href, i (href)}
 					<li>
 						<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
-						<a href={item.href} class="mobile-link" onclick={closeMenu}>
-							{item.label}
+						<a {href} class="mobile-link" onclick={closeMenu}>
+							{copy[language].nav[i]}
 						</a>
 					</li>
 				{/each}
@@ -94,7 +103,7 @@
 						class="block rounded-full bg-primary py-3 text-center font-medium text-white transition-all duration-200 hover:bg-primary-dark"
 						onclick={closeMenu}
 					>
-						Записатись
+						{copy[language].book}
 					</a>
 				</li>
 			</ul>

@@ -5,6 +5,7 @@ export const business = {
 	email: 'in.balance.lviv@gmail.com',
 	consultationPrice: '850',
 	address: 'м. Львів, вул. Коцюбинського, 27',
+	addressEn: '27 Kotsiubynskoho Street, Lviv',
 	postalAddress: {
 		streetAddress: 'вул. Коцюбинського, 27',
 		addressLocality: 'Львів',

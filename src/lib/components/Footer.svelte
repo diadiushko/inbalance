@@ -1,6 +1,8 @@
 <script lang="ts">
 	import { business } from '$lib/business';
+	import type { SiteLanguage } from '$lib/seo';
 	import logo from '$lib/assets/logo-on-dark.png';
+	let { language = 'uk' }: { language?: SiteLanguage } = $props();
 
 	const socialLinks = [
 		{
@@ -20,12 +22,25 @@
 		}
 	];
 
-	const navItems = [
-		{ label: 'Методики', href: '#methods' },
-		{ label: 'Команда', href: '#team' },
-		{ label: 'Послуги', href: '#services' },
-		{ label: 'Контакти', href: '#contacts' }
-	];
+	const navTargets = ['#methods', '#team', '#services', '#contacts'];
+	const copy = {
+		uk: {
+			description: 'Фізична терапія для дорослих і дітей від 6 років та масаж у Львові.',
+			navigation: 'Навігація',
+			nav: ['Методики', 'Команда', 'Послуги', 'Контакти'],
+			contacts: 'Контакти',
+			hours: 'Графік роботи',
+			rights: 'Всі права захищено.'
+		},
+		en: {
+			description: 'Physical therapy for adults and children aged 6 and over, and massage in Lviv.',
+			navigation: 'Navigation',
+			nav: ['Methods', 'Team', 'Services', 'Contacts'],
+			contacts: 'Contacts',
+			hours: 'Opening hours',
+			rights: 'All rights reserved.'
+		}
+	};
 
 	const currentYear = new Date().getFullYear();
 </script>
@@ -38,7 +53,7 @@
 					<img src={logo} alt="IN Balance" class="h-auto w-56 object-contain" />
 				</a>
 				<p class="mb-6 max-w-md text-gray-light">
-					Фізична терапія для дорослих і дітей від 6 років та масаж у Львові.
+					{copy[language].description}
 				</p>
 				<div class="flex gap-4">
 					{#each socialLinks as social (social.name)}
@@ -59,13 +74,13 @@
 			</div>
 
 			<div>
-				<h4 class="mb-4 font-semibold">Навігація</h4>
+				<h4 class="mb-4 font-semibold">{copy[language].navigation}</h4>
 				<ul class="space-y-2">
-					{#each navItems as item (item.href)}
+					{#each navTargets as href, i (href)}
 						<li>
 							<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
-							<a href={item.href} class="footer-link">
-								{item.label}
+							<a {href} class="footer-link">
+								{copy[language].nav[i]}
 							</a>
 						</li>
 					{/each}
@@ -73,7 +88,7 @@
 			</div>
 
 			<div>
-				<h4 class="mb-4 font-semibold">Контакти</h4>
+				<h4 class="mb-4 font-semibold">{copy[language].contacts}</h4>
 				<ul class="space-y-2 text-gray-light">
 					<li>
 						<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
@@ -90,7 +105,8 @@
 							href={business.mapsUrl}
 							target="_blank"
 							rel="external noopener noreferrer"
-							class="transition-colors hover:text-primary-light">{business.address}</a
+							class="transition-colors hover:text-primary-light"
+							>{language === 'en' ? business.addressEn : business.address}</a
 						>
 					</li>
 					<li>
@@ -102,9 +118,9 @@
 						>
 					</li>
 					<li class="pt-2">
-						<p class="mb-1 font-medium text-white">Графік роботи</p>
+						<p class="mb-1 font-medium text-white">{copy[language].hours}</p>
 						{#each business.openingHours as period (period.days)}
-							<p>{period.days}: {period.hours}</p>
+							<p>{language === 'en' ? period.daysEn : period.days}: {period.hours}</p>
 						{/each}
 					</li>
 				</ul>
@@ -112,7 +128,7 @@
 		</div>
 
 		<div class="border-t border-gray/30 pt-8 text-center text-sm text-gray-light">
-			<p>© {currentYear} IN Balance. Всі права захищено.</p>
+			<p>© {currentYear} IN Balance. {copy[language].rights}</p>
 		</div>
 	</div>
 </footer>
