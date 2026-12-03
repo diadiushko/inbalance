@@ -9,6 +9,7 @@
 	{#each languagePages as page (page.code)}
 		<a
 			href={page.url}
+			data-sveltekit-reload
 			hreflang={page.code}
 			lang={page.code}
 			aria-current={current === page.code ? 'page' : undefined}
