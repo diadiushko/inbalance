@@ -1,12 +1,19 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { fade, fly } from 'svelte/transition';
+	import { business } from '$lib/business';
 	import therapyRoomPhoto from '$lib/assets/center/therapy-room.webp';
 	import treatmentRoomPhoto from '$lib/assets/center/treatment-room.webp';
+	import massageShelfPhoto from '$lib/assets/center/massage-shelf.webp';
+	import receptionPeoniesPhoto from '$lib/assets/center/reception-peonies.webp';
 	import receptionSignPhoto from '$lib/assets/center/reception-sign.webp';
+	import centerSignPhoto from '$lib/assets/center/center-sign.webp';
 	import type { SiteLanguage } from '$lib/seo';
 
 	let { language = 'uk' }: { language?: SiteLanguage } = $props();
+	const massagePhotos = { image: treatmentRoomPhoto, wideImage: massageShelfPhoto };
+	const locationPhotos = { image: receptionSignPhoto, wideImage: centerSignPhoto };
+
 	const slidesUk = [
 		{
 			label: 'Реабілітація у Львові',
@@ -22,7 +29,7 @@
 			label: 'Масаж у Львові',
 			title: 'Час подбати про себе',
 			text: 'Класичний, лікувальний і лімфодренажний масаж у спокійному темпі та уважних руках.',
-			image: treatmentRoomPhoto,
+			...massagePhotos,
 			alt: 'Масажний кабінет у центрі IN Balance',
 			cta: 'Переглянути послуги',
 			href: '#services',
@@ -32,11 +39,21 @@
 			label: 'Перша зустріч',
 			title: 'Знайомство без поспіху',
 			text: 'Консультація фізичного терапевта допоможе визначити план занять. Пробне заняття на 1 годину — у подарунок.',
-			image: receptionSignPhoto,
-			alt: 'Вивіска IN Balance та квіти у центрі',
+			image: receptionPeoniesPhoto,
+			alt: 'Букет рожевих півоній на рецепції IN Balance',
 			cta: 'Записатися на консультацію',
 			href: '#contacts',
 			note: 'Консультація — 850 грн · пробне заняття можна використати протягом 2 тижнів'
+		},
+		{
+			label: 'Наша адреса',
+			title: 'Як нас знайти',
+			text: business.address,
+			...locationPhotos,
+			alt: 'Вивіска центру IN Balance з підсвічуванням',
+			cta: 'Показати на карті',
+			href: business.mapsUrl,
+			note: business.openingHours.map(({ days, hours }) => `${days} · ${hours}`).join(' · ')
 		}
 	];
 	const slidesEn = [
@@ -54,7 +71,7 @@
 			label: 'Massage in Lviv',
 			title: 'Time to take care of yourself',
 			text: 'Classic, therapeutic and lymphatic drainage massage at a comfortable pace with attentive care.',
-			image: treatmentRoomPhoto,
+			...massagePhotos,
 			alt: 'Massage room at IN Balance',
 			cta: 'View services',
 			href: '#services',
@@ -64,11 +81,21 @@
 			label: 'Your first visit',
 			title: 'A welcoming first meeting',
 			text: 'A consultation with a physical therapist helps set your plan. A one-hour trial session is complimentary.',
-			image: receptionSignPhoto,
-			alt: 'IN Balance sign and flowers at the centre',
+			image: receptionPeoniesPhoto,
+			alt: 'Pink peonies at the IN Balance reception desk',
 			cta: 'Book a consultation',
 			href: '#contacts',
 			note: 'Consultation: UAH 850 · the trial session can be used within 2 weeks'
+		},
+		{
+			label: 'Our address',
+			title: 'How to find us',
+			text: business.addressEn,
+			...locationPhotos,
+			alt: 'Illuminated IN Balance sign at the centre',
+			cta: 'View on map',
+			href: business.mapsUrl,
+			note: business.openingHours.map(({ daysEn, hours }) => `${daysEn} · ${hours}`).join(' · ')
 		}
 	];
 	let slides = $derived(language === 'en' ? slidesEn : slidesUk);
@@ -122,16 +149,19 @@
 	></div>
 	<div class="mx-auto max-w-7xl">
 		<div
-			class="hero-stage relative grid min-h-[1120px] overflow-hidden rounded-[2rem] lg:min-h-[860px] lg:grid-cols-[1fr_0.92fr] xl:min-h-[720px]"
+			class="hero-stage relative grid overflow-hidden rounded-[2rem] lg:min-h-[768px] lg:grid-cols-[1fr_0.92fr] xl:min-h-[720px]"
 		>
 			<div
-				class="hero-copy relative z-10 flex min-h-[830px] flex-col justify-center px-7 py-12 sm:min-h-[740px] lg:min-h-[860px] lg:px-16 lg:py-16 xl:min-h-[720px]"
+				class="hero-copy relative z-10 flex min-w-0 flex-col justify-center px-5 py-8 sm:px-7 sm:py-10 lg:px-12 lg:py-12 xl:px-14"
 			>
-				<div class="mb-8 flex items-center gap-3">
+				<div class="mb-6 flex items-center gap-3">
 					<span class="h-px w-10 bg-primary"></span>
 					<p class="eyebrow">{copy[language].city}</p>
 				</div>
-				<div class="slide-copy-slot" aria-live="polite">
+				<div
+					class="grid min-h-[540px] min-[23rem]:min-h-[460px] sm:min-h-[430px] lg:min-h-[540px] xl:min-h-[490px]"
+					aria-live="polite"
+				>
 					{#key activeSlide}
 						<div
 							class="slide-copy"
@@ -142,7 +172,7 @@
 								{slides[activeSlide].label}
 							</p>
 							<h1
-								class="max-w-xl text-4xl leading-[1.08] font-semibold tracking-[-0.045em] text-dark sm:text-5xl lg:text-[4.25rem]"
+								class="max-w-xl text-4xl leading-[1.08] font-semibold tracking-[-0.045em] text-balance wrap-anywhere text-dark sm:text-5xl lg:text-[min(5vw,4rem)]"
 							>
 								{slides[activeSlide].title}
 							</h1>
@@ -153,13 +183,13 @@
 							<a href={slides[activeSlide].href} class="primary-button mt-8 w-fit"
 								>{slides[activeSlide].cta}<span aria-hidden="true">↗</span></a
 							>
-							<p class="mt-5 max-w-md text-sm leading-6 text-gray-light">
+							<p class="mt-5 max-w-md text-sm leading-6 text-gray">
 								{slides[activeSlide].note}
 							</p>
 						</div>
 					{/key}
 				</div>
-				<div class="carousel-controls relative mt-12 flex items-center justify-center">
+				<div class="carousel-controls relative mt-6 flex items-center justify-center lg:mt-10">
 					<button
 						type="button"
 						aria-label={copy[language].previous}
@@ -191,14 +221,25 @@
 			<div class="hero-image-wrap relative h-[380px] min-h-[380px] lg:h-auto lg:min-h-0">
 				<div class="hero-image-accent absolute inset-y-0 left-0 z-10 w-16 sm:w-24"></div>
 				{#key activeSlide}
-					<img
-						src={slides[activeSlide].image}
-						alt={slides[activeSlide].alt}
-						class="hero-image absolute inset-0 h-full w-full object-cover"
+					{@const slide = slides[activeSlide]}
+					<picture
+						class="absolute inset-0"
 						in:fade={{ duration: prefersReducedMotion ? 0 : 900 }}
 						out:fade={{ duration: prefersReducedMotion ? 0 : 250 }}
-						fetchpriority="high"
-					/>
+					>
+						{#if 'wideImage' in slide}
+							<source media="(30rem <= width < 64rem)" srcset={slide.wideImage} />
+						{/if}
+						<img
+							src={slide.image}
+							alt={slide.alt}
+							class="hero-image h-full w-full object-cover"
+							class:sign={slide.image === receptionSignPhoto}
+							class:massage={slide.image === treatmentRoomPhoto}
+							class:peonies={slide.image === receptionPeoniesPhoto}
+							fetchpriority="high"
+						/>
+					</picture>
 				{/key}
 				<div class="hero-image-shade absolute inset-0"></div>
 			</div>
@@ -228,24 +269,29 @@
 	.hero-copy {
 		background: linear-gradient(145deg, #fff 10%, #fbf8fc 100%);
 	}
-	.slide-copy-slot {
-		display: grid;
-		min-height: 430px;
-	}
 	.slide-copy {
 		grid-area: 1 / 1;
 	}
 	.hero-image-wrap {
 		background: #d8c6df;
 	}
+	.hero-image.peonies {
+		object-position: 50% 23%;
+	}
+	@media (width < 30rem) or (width >= 64rem) {
+		.hero-image.sign {
+			object-position: 34% 26%;
+		}
+		.hero-image.massage {
+			object-position: 50% 12%;
+		}
+	}
 	.hero-image-accent {
-		background: linear-gradient(145deg, rgb(165 105 189 / 65%), transparent 70%);
+		background: linear-gradient(145deg, rgb(165 105 189 / 36%), transparent 70%);
 		clip-path: polygon(0 0, 100% 0, 0 100%);
 	}
 	.hero-image-shade {
-		background:
-			linear-gradient(0deg, rgb(28 16 34 / 58%), transparent 52%),
-			linear-gradient(90deg, rgb(72 36 82 / 18%), transparent 48%);
+		background: linear-gradient(90deg, rgb(72 36 82 / 10%), transparent 35%);
 	}
 	.eyebrow {
 		font-size: 0.7rem;
@@ -313,9 +359,6 @@
 		}
 	}
 	@media (max-width: 639px) {
-		.slide-copy-slot {
-			min-height: 490px;
-		}
 		.carousel-controls {
 			flex-wrap: wrap;
 		}

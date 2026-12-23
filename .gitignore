@@ -9,6 +9,9 @@ node_modules
 /build
 /.worktrees
 
+# Original clinic photos for local selection
+/inna/
+
 # OS
 .DS_Store
 Thumbs.db

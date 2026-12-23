@@ -9,7 +9,7 @@
 		nameEn: string;
 		duration?: string;
 		durationEn?: string;
-		price: string;
+		price: string | null;
 	};
 	const services: {
 		category: string;
@@ -84,7 +84,12 @@
 					durationEn: '10–15 min',
 					price: '250'
 				},
-				{ name: 'Суха голка', nameEn: 'Dry needling', price: '500' }
+				{ name: 'Суха голка', nameEn: 'Dry needling', price: '500' },
+				{
+					name: 'Електроміостимуляція',
+					nameEn: 'Electrical muscle stimulation',
+					price: null
+				}
 			]
 		},
 		{
@@ -151,6 +156,7 @@
 			intro:
 				'Консультація, індивідуальні курси відновлення, масаж і додаткові процедури — з прозорою вартістю до початку занять.',
 			currency: 'грн',
+			askPrice: 'Уточнити ціну',
 			discount: 'Курси масажу: 5 сеансів — знижка 4%, 10 сеансів — знижка 8%.',
 			note: 'Пробне заняття доступне всім клієнтам від 6 років. Ним можна скористатися протягом 2 тижнів після консультації.',
 			book: 'Записатись на консультацію'
@@ -161,6 +167,7 @@
 			intro:
 				'Consultations, individual rehabilitation packages, massage and additional procedures, with clear prices before you begin.',
 			currency: 'UAH',
+			askPrice: 'Call for price',
 			discount: 'Massage packages: 5 sessions — 4% off; 10 sessions — 8% off.',
 			note: 'The trial session is available to all clients aged 6 and over. You can use it within 2 weeks after your consultation.',
 			book: 'Book a consultation'
@@ -207,19 +214,31 @@
 					<ul class="space-y-4.5">
 						{#each category.items as item (item.name + item.price)}
 							<li
-								class="flex items-start justify-between gap-4 border-b border-primary/5 pb-4 last:border-0 last:pb-0"
+								class="flex flex-wrap items-start justify-between gap-x-4 gap-y-1 border-b border-primary/5 pb-4 last:border-0 last:pb-0"
 							>
-								<div class="flex-1">
+								<div class="min-w-0 flex-1 wrap-anywhere" class:basis-auto={item.price === null}>
 									<p class="font-medium text-dark">{language === 'en' ? item.nameEn : item.name}</p>
 									{#if item.duration}<p class="mt-1 text-xs leading-5 text-gray">
 											{language === 'en' ? item.durationEn : item.duration}
 										</p>{/if}
 								</div>
-								<p class="price-amount shrink-0 text-right font-semibold text-primary-dark">
-									{item.price}<span class="ml-1 text-xs font-medium text-gray"
-										>{copy[language].currency}</span
+								{#if item.price === null}
+									<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
+									<a
+										href={business.phoneHref}
+										rel="external"
+										title={business.phoneDisplay}
+										class="py-0.5 text-sm font-semibold text-primary-dark underline underline-offset-4"
 									>
-								</p>
+										{copy[language].askPrice}
+									</a>
+								{:else}
+									<p class="price-amount shrink-0 text-right font-semibold text-primary-dark">
+										{item.price}<span class="ml-1 text-xs font-medium text-gray"
+											>{copy[language].currency}</span
+										>
+									</p>
+								{/if}
 							</li>
 						{/each}
 					</ul>
