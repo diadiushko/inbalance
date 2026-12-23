@@ -498,20 +498,20 @@
 		background: #8e44ad;
 		color: white;
 	}
-	:global(details summary) {
+	details summary {
 		list-style: none;
 	}
-	:global(details summary::-webkit-details-marker) {
+	details summary::-webkit-details-marker {
 		display: none;
 	}
-	:global(details summary::after) {
+	details summary::after {
 		content: '+';
 		float: right;
 		color: #8e44ad;
 		font-size: 1.1rem;
 		line-height: 1;
 	}
-	:global(details[open] summary::after) {
+	details[open] summary::after {
 		content: '−';
 	}
 	@media (prefers-reduced-motion: reduce) {
