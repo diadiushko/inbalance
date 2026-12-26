@@ -9,6 +9,31 @@
 	const middle = Math.ceil(additional.length / 2);
 	const columns = [additional.slice(0, middle), additional.slice(middle)];
 
+	async function revealMethod(event: Event & { currentTarget: HTMLDetailsElement }) {
+		const card = event.currentTarget;
+		if (!card.open) return;
+
+		// A toggle can fire before the browser has started the panel transition.
+		const startY = window.scrollY;
+		const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		if (!reducedMotion) {
+			await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+			await Promise.allSettled(card.getAnimations({ subtree: true }).map((a) => a.finished));
+		}
+		if (!card.isConnected || !card.open || window.scrollY !== startY) return;
+
+		const { top, bottom } = card.getBoundingClientRect();
+		const headerBottom = document.querySelector('header')?.getBoundingClientRect().bottom ?? 0;
+		const gap = 12;
+		const distance = Math.min(bottom + gap - window.innerHeight, top - headerBottom - gap);
+		if (distance > 0) {
+			window.scrollBy({
+				top: distance,
+				behavior: reducedMotion ? 'instant' : 'smooth'
+			});
+		}
+	}
+
 	const copy = {
 		uk: {
 			eyebrow: 'Рух у вашому темпі',
@@ -94,18 +119,21 @@
 				<div class="space-y-3">
 					{#each column as method (method.image)}
 						{@const content = method[language]}
-						<details class="method-card group rounded-2xl bg-white open:border-primary/40">
+						<details
+							class="method-card group rounded-2xl bg-white open:border-primary/40"
+							ontoggle={revealMethod}
+						>
 							<summary
-								class="flex cursor-pointer list-none flex-wrap items-center gap-2 rounded-2xl p-2 font-semibold tracking-tight hover:text-primary-dark focus-visible:outline-2 focus-visible:outline-primary-dark min-[375px]:gap-3 min-[375px]:p-3 sm:gap-5 sm:p-4"
+								class="flex cursor-pointer list-none items-center gap-2 rounded-2xl p-2 font-semibold tracking-tight hover:text-primary-dark focus-visible:outline-2 focus-visible:outline-primary-dark min-[375px]:gap-3 min-[375px]:p-3 sm:gap-5 sm:p-4"
 								aria-label={content.title}
 							>
 								<img
 									src={method.image}
-									alt={content.alt}
+									alt=""
 									width="960"
 									height="640"
 									loading="lazy"
-									class="h-12 w-12 rounded-xl object-cover group-open:order-last group-open:aspect-[1.9] group-open:h-auto group-open:w-full min-[375px]:size-14 sm:h-16 sm:w-24"
+									class="size-12 shrink-0 rounded-xl object-cover min-[375px]:size-14 sm:h-16 sm:w-24"
 								/>
 								<span class="flex-1 text-sm leading-5 wrap-anywhere sm:text-base"
 									>{content.title}</span
@@ -128,9 +156,23 @@
 									</svg>
 								</span>
 							</summary>
-							<p class="px-5 pb-6 text-[0.9375rem] leading-7 text-gray-dark sm:px-6">
-								{content.description}
-							</p>
+							<div class="method-panel">
+								<div class="min-h-0 overflow-hidden">
+									<div class="px-3 pb-5 sm:px-4 sm:pb-6">
+										<img
+											src={method.image}
+											alt={content.alt}
+											width="960"
+											height="640"
+											loading="lazy"
+											class="aspect-[1.9] h-auto w-full rounded-xl object-cover"
+										/>
+										<p class="mt-4 px-2 text-[0.9375rem] leading-7 text-gray-dark">
+											{content.description}
+										</p>
+									</div>
+								</div>
+							</div>
 						</details>
 					{/each}
 				</div>
@@ -146,5 +188,18 @@
 	}
 	summary::-webkit-details-marker {
 		display: none;
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		details::details-content {
+			transition: content-visibility 270ms allow-discrete;
+		}
+		.method-panel {
+			display: grid;
+			grid-template-rows: 0fr;
+			transition: grid-template-rows 270ms ease-in-out;
+		}
+		details[open] .method-panel {
+			grid-template-rows: 1fr;
+		}
 	}
 </style>
